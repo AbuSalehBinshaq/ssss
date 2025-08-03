@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(240, 10%, 3.9%);
+  --muted: hsl(240, 4.8%, 95.9%);
+  --muted-foreground: hsl(240, 3.8%, 46.1%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(240, 10%, 3.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(240, 10%, 3.9%);
+  --border: hsl(240, 5.9%, 90%);
+  --input: hsl(240, 5.9%, 90%);
+  --primary: hsl(207, 73%, 46%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(184, 100%, 38%);
+  --secondary-foreground: hsl(210, 40%, 8%);
+  --accent: hsl(240, 4.8%, 95.9%);
+  --accent-foreground: hsl(240, 5.9%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --success: hsl(120, 50%, 40%);
+  --success-foreground: hsl(210, 40%, 98%);
+  --warning: hsl(38, 100%, 47%);
+  --warning-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(240, 10%, 3.9%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 73%, 46%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(184, 100%, 38%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --success: hsl(120, 50%, 40%);
+  --success-foreground: hsl(210, 40%, 98%);
+  --warning: hsl(38, 100%, 47%);
+  --warning-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  [dir="rtl"] .space-x-reverse > * {
+    margin-right: 0.5rem;
+    margin-left: 0;
+  }
+
+  /* Arabic font support */
+  .font-arabic {
+    font-family: 'Tajawal', 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-warning {
+    @apply bg-yellow-600 text-white hover:bg-yellow-700 px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-destructive {
+    @apply bg-destructive text-destructive-foreground hover:bg-destructive px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .card-stats {
+    @apply bg-white rounded-xl shadow-sm p-6 border border-border;
+  }
+
+  .sidebar-link {
+    @apply flex items-center px-4 py-2 text-sm rounded-lg transition-colors;
+  }
+
+  .sidebar-link-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .sidebar-link-inactive {
+    @apply text-muted-foreground hover:bg-accent hover:text-accent-foreground;
+  }
+}
