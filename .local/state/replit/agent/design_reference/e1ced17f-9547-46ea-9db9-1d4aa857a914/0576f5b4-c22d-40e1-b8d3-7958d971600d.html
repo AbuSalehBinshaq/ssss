@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم إدارة الدوري السعودي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1976D2',
+                        secondary: '#00ACC1',
+                        success: '#388E3C',
+                        warning: '#F57C00',
+                        error: '#D32F2F'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'Tajawal', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .rtl-flip { transform: scaleX(-1); }
+        .editor-toolbar { direction: ltr; }
+        .chart-container { direction: ltr; }
+        body { font-family: 'Tajawal', 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 font-inter" dir="rtl">
+    <!-- @COMPONENT: AdminLayout -->
+    <div class="flex h-screen bg-gray-50">
+        <!-- Sidebar -->
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-white shadow-lg flex-shrink-0">
+            <div class="flex items-center justify-center h-16 border-b border-gray-200">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-futbol text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">إدارة الدوري</span>
+                </div>
+            </div>
+            
+            <nav class="mt-8">
+                <div class="px-4">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">الرئيسية</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="bg-primary text-white flex items-center px-4 py-2 text-sm rounded-lg">
+                                <i class="fas fa-chart-bar ml-3"></i>
+                                لوحة التحكم
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="px-4 mt-6">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">إدارة المحتوى</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-newspaper ml-3"></i>
+                                إدارة الأخبار
+                                <span class="bg-primary text-white text-xs px-2 py-1 rounded-full mr-auto">24</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-users ml-3"></i>
+                                إدارة الفرق
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-running ml-3"></i>
+                                إدارة اللاعبين
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-calendar-alt ml-3"></i>
+                                إدارة المباريات
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-exchange-alt ml-3"></i>
+                                إدارة الانتقالات
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="px-4 mt-6">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">النظام</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-user-shield ml-3"></i>
+                                إدارة المستخدمين
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-cog ml-3"></i>
+                                الإعدادات العامة
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-600 hover:bg-gray-100 flex items-center px-4 py-2 text-sm rounded-lg transition-colors">
+                                <i class="fas fa-chart-line ml-3"></i>
+                                التقارير والإحصائيات
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <!-- @COMPONENT: TopNavigation -->
+            <header class="bg-white shadow-sm border-b border-gray-200 h-16">
+                <div class="flex items-center justify-between h-full px-6">
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <button class="lg:hidden p-2 rounded-md hover:bg-gray-100">
+                            <i class="fas fa-bars text-gray-600"></i>
+                        </button>
+                        <h1 class="text-2xl font-bold text-gray-800">لوحة التحكم الرئيسية</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <div class="relative">
+                            <input type="text" placeholder="بحث سريع..." class="w-80 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        
+                        <button class="relative p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-bell text-gray-600"></i>
+                            <span class="absolute -top-1 -right-1 bg-error text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-700" data-bind="currentUser.name">أحمد محمد</p>
+                                <p class="text-xs text-gray-500" data-bind="currentUser.role">مدير المحتوى</p>
+                            </div>
+                            <!-- Profile image is not guaranteed to be square -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="صورة المستخدم" class="w-10 h-10 rounded-full object-cover" data-mock="true">
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopNavigation -->
+
+            <!-- Dashboard Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-6">
+                <!-- Stats Cards -->
+                <!-- @COMPONENT: StatsCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">إجمالي الأخبار</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.totalNews">1,247</p>
+                                <p class="text-xs text-success">+12% من الشهر الماضي</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-newspaper text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">المشاهدات اليومية</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.dailyViews">89,432</p>
+                                <p class="text-xs text-success">+8% من أمس</p>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-eye text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">الفرق المسجلة</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.totalTeams">18</p>
+                                <p class="text-xs text-gray-500">دوري روشن السعودي</p>
+                            </div>
+                            <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-success text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">اللاعبين النشطين</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.activePlayers">456</p>
+                                <p class="text-xs text-warning">+3 انضمامات جديدة</p>
+                            </div>
+                            <div class="w-12 h-12 bg-warning/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-running text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatsCards -->
+
+                <!-- Main Dashboard Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- News Management Section -->
+                    <!-- @COMPONENT: NewsManagement -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900">إدارة الأخبار</h2>
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:showNewsModal">
+                                    <i class="fas fa-plus ml-2"></i>
+                                    خبر جديد
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- News Filters -->
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <select class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option>جميع التصنيفات</option>
+                                    <option>دوري روشن السعودي</option>
+                                    <option>الدوريات الأوروبية</option>
+                                    <option>المنتخبات</option>
+                                    <option>انتقالات</option>
+                                </select>
+                                
+                                <select class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option>جميع الحالات</option>
+                                    <option>منشور</option>
+                                    <option>مسودة</option>
+                                    <option>مؤجل</option>
+                                </select>
+                                
+                                <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            
+                            <!-- News Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">عنوان الخبر</th>
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">التصنيف</th>
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">الحالة</th>
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">المشاهدات</th>
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">تاريخ النشر</th>
+                                            <th class="text-right py-3 px-4 font-medium text-gray-700">الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- @MAP: newsItems.map(newsItem => ( -->
+                                        <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3 space-x-reverse">
+                                                    <!-- Saudi national team celebrating a goal -->
+                                                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=60" alt="صورة الخبر" class="w-12 h-8 object-cover rounded">
+                                                    <div>
+                                                        <p class="font-medium text-gray-900">المنتخب السعودي يحقق فوزاً تاريخياً</p>
+                                                        <p class="text-sm text-gray-500">بواسطة: محمد الأحمد</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="bg-success/10 text-success px-2 py-1 rounded-full text-xs">منتخبات</span>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">منشور</span>
+                                            </td>
+                                            <td class="py-4 px-4 text-gray-700">12,345</td>
+                                            <td class="py-4 px-4 text-gray-700">2024-01-15</td>
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-2 space-x-reverse">
+                                                    <button class="p-2 text-primary hover:bg-primary/10 rounded" data-event="click:editNews">
+                                                        <i class="fas fa-edit text-sm"></i>
+                                                    </button>
+                                                    <button class="p-2 text-gray-600 hover:bg-gray-100 rounded" data-event="click:viewNews">
+                                                        <i class="fas fa-eye text-sm"></i>
+                                                    </button>
+                                                    <button class="p-2 text-error hover:bg-error/10 rounded" data-event="click:deleteNews">
+                                                        <i class="fas fa-trash text-sm"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        
+                                        <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3 space-x-reverse">
+                                                    <!-- Al Hilal football team training session -->
+                                                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=60" alt="صورة الخبر" class="w-12 h-8 object-cover rounded">
+                                                    <div>
+                                                        <p class="font-medium text-gray-900">الهلال يستعد للمباراة النهائية</p>
+                                                        <p class="text-sm text-gray-500">بواسطة: خالد العتيبي</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">دوري روشن</span>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="bg-warning/10 text-warning px-2 py-1 rounded-full text-xs">مسودة</span>
+                                            </td>
+                                            <td class="py-4 px-4 text-gray-700">-</td>
+                                            <td class="py-4 px-4 text-gray-700">-</td>
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-2 space-x-reverse">
+                                                    <button class="p-2 text-primary hover:bg-primary/10 rounded" data-event="click:editNews">
+                                                        <i class="fas fa-edit text-sm"></i>
+                                                    </button>
+                                                    <button class="p-2 text-success hover:bg-success/10 rounded" data-event="click:publishNews">
+                                                        <i class="fas fa-paper-plane text-sm"></i>
+                                                    </button>
+                                                    <button class="p-2 text-error hover:bg-error/10 rounded" data-event="click:deleteNews">
+                                                        <i class="fas fa-trash text-sm"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <!-- @END_MAP )) -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Pagination -->
+                            <div class="flex items-center justify-between mt-6">
+                                <p class="text-sm text-gray-700">عرض 1-10 من أصل 156 خبر</p>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">السابق</button>
+                                    <button class="px-3 py-1 bg-primary text-white rounded text-sm">1</button>
+                                    <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">2</button>
+                                    <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">3</button>
+                                    <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">التالي</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: NewsManagement -->
+
+                    <!-- Quick Actions & Activity -->
+                    <div class="space-y-6">
+                        <!-- Quick Actions -->
+                        <!-- @COMPONENT: QuickActions -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">إجراءات سريعة</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <button class="w-full flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:addNews">
+                                    <div class="flex items-center space-x-3 space-x-reverse">
+                                        <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-plus text-primary"></i>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-medium text-gray-900">إضافة خبر جديد</p>
+                                            <p class="text-sm text-gray-500">انشر آخر الأخبار الرياضية</p>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-left text-gray-400"></i>
+                                </button>
+                                
+                                <button class="w-full flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:addMatch">
+                                    <div class="flex items-center space-x-3 space-x-reverse">
+                                        <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-calendar-plus text-secondary"></i>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-medium text-gray-900">إضافة مباراة</p>
+                                            <p class="text-sm text-gray-500">جدولة مباراة جديدة</p>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-left text-gray-400"></i>
+                                </button>
+                                
+                                <button class="w-full flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:addPlayer">
+                                    <div class="flex items-center space-x-3 space-x-reverse">
+                                        <div class="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-user-plus text-success"></i>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-medium text-gray-900">إضافة لاعب</p>
+                                            <p class="text-sm text-gray-500">تسجيل لاعب جديد</p>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-left text-gray-400"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: QuickActions -->
+
+                        <!-- Saudi League Teams -->
+                        <!-- @COMPONENT: SaudiLeagueTeams -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-gray-900">فرق دوري روشن السعودي</h3>
+                                    <span class="text-sm text-gray-500">18 فريق</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-3 gap-4">
+                                    <!-- @MAP: saudiTeams.map(team => ( -->
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Hilal team logo -->
+                                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="شعار الهلال" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">الهلال</p>
+                                    </div>
+                                    
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Nassr team logo -->
+                                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="شعار النصر" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">النصر</p>
+                                    </div>
+                                    
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Ittihad team logo -->
+                                        <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="شعار الاتحاد" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">الاتحاد</p>
+                                    </div>
+                                    
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Ahli team logo -->
+                                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="شعار الأهلي" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">الأهلي</p>
+                                    </div>
+                                    
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Shabab team logo -->
+                                        <img src="https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="شعار الشباب" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">الشباب</p>
+                                    </div>
+                                    
+                                    <div class="text-center" data-mock="true">
+                                        <!-- Al Taawoun team logo -->
+                                        <img src="https://pixabay.com/get/gaad4e04f7fd94c63f95a58ab005123701d2f560839258bbc4f7528b26a82b7fcaed67a0f43f9ecdec65ad78a8a64d77676cf6c594f85da4d04a3804d43f2e588_1280.jpg" alt="شعار التعاون" class="w-12 h-12 mx-auto rounded-full object-cover">
+                                        <p class="text-xs mt-2 text-gray-700">التعاون</p>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                                
+                                <button class="w-full mt-4 py-2 text-primary border border-primary rounded-lg hover:bg-primary/10 transition-colors" data-event="click:viewAllTeams">
+                                    عرض جميع الفرق
+                                </button>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: SaudiLeagueTeams -->
+                    </div>
+                </div>
+
+                <!-- Analytics and Recent Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Analytics Chart -->
+                    <!-- @COMPONENT: AnalyticsChart -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-gray-900">إحصائيات المشاهدات</h3>
+                                <select class="text-sm border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option>آخر 7 أيام</option>
+                                    <option>آخر 30 يوم</option>
+                                    <option>آخر 3 أشهر</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- @FUNCTIONALITY: This chart should implement Chart.js or similar library for analytics visualization -->
+                            <div class="chart-container h-64 bg-gray-50 rounded-lg flex items-center justify-center" data-implementation="Implement Chart.js line chart here">
+                                <div class="text-center">
+                                    <i class="fas fa-chart-line text-4xl text-gray-400 mb-4"></i>
+                                    <p class="text-gray-500">رسم بياني لإحصائيات المشاهدات</p>
+                                    <p class="text-sm text-gray-400 mt-2">سيتم عرض الرسم البياني هنا</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 mt-6">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-primary" data-bind="analytics.avgDaily">1,247</p>
+                                    <p class="text-xs text-gray-500">متوسط يومي</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-secondary" data-bind="analytics.peakViews">3,891</p>
+                                    <p class="text-xs text-gray-500">أعلى مشاهدات</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-success" data-bind="analytics.growthRate">+23%</p>
+                                    <p class="text-xs text-gray-500">نمو شهري</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: AnalyticsChart -->
+
+                    <!-- Recent Activity -->
+                    <!-- @COMPONENT: RecentActivity -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">النشاط الأخير</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <!-- @MAP: recentActivities.map(activity => ( -->
+                                <div class="flex items-center space-x-4 space-x-reverse pb-4 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-plus text-primary text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">تم إضافة خبر جديد</p>
+                                        <p class="text-xs text-gray-500">"الهلال يتوج بطلاً للدوري السعودي"</p>
+                                        <p class="text-xs text-gray-400">منذ 5 دقائق - بواسطة أحمد محمد</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 space-x-reverse pb-4 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-user-plus text-success text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">تم إضافة لاعب جديد</p>
+                                        <p class="text-xs text-gray-500">محمد الشهراني - نادي الهلال</p>
+                                        <p class="text-xs text-gray-400">منذ 15 دقيقة - بواسطة خالد العتيبي</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 space-x-reverse pb-4 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-warning/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-edit text-warning text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">تم تحديث نتيجة مباراة</p>
+                                        <p class="text-xs text-gray-500">الهلال 2-1 النصر</p>
+                                        <p class="text-xs text-gray-400">منذ 30 دقيقة - بواسطة سالم الدوسري</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 space-x-reverse pb-4 border-b border-gray-100 last:border-b-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-exchange-alt text-secondary text-sm"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">تم تسجيل انتقال جديد</p>
+                                        <p class="text-xs text-gray-500">كريستيانو رونالدو - النصر</p>
+                                        <p class="text-xs text-gray-400">منذ ساعة - بواسطة محمد الأحمد</p>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                            
+                            <button class="w-full mt-4 py-2 text-primary border border-primary rounded-lg hover:bg-primary/10 transition-colors" data-event="click:viewAllActivity">
+                                عرض جميع الأنشطة
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentActivity -->
+                </div>
+            </main>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AdminLayout -->
+
+    <!-- Modal for Adding News -->
+    <!-- @COMPONENT: NewsModal [hidden by default] -->
+    <div id="newsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4" data-modal="newsModal">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-gray-900">إضافة خبر جديد</h2>
+                    <button class="p-2 hover:bg-gray-100 rounded" data-event="click:closeModal">
+                        <i class="fas fa-times text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6 space-y-6" data-form="newsForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">عنوان الخبر</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="أدخل عنوان الخبر" data-bind="newsForm.title">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">التصنيف</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" data-bind="newsForm.category">
+                            <option>اختر التصنيف</option>
+                            <option value="saudi-league">دوري روشن السعودي</option>
+                            <option value="european">الدوريات الأوروبية</option>
+                            <option value="national-teams">المنتخبات</option>
+                            <option value="transfers">الانتقالات</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">الصورة الرئيسية</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-600">اسحب الصورة هنا أو انقر للتحميل</p>
+                        <input type="file" class="hidden" accept="image/*" data-implementation="Handle file upload with Cloudinary">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">محتوى الخبر</label>
+                    <!-- @FUNCTIONALITY: This should implement a rich text editor like TinyMCE or Quill -->
+                    <div class="border border-gray-300 rounded-lg p-4 min-h-[300px] bg-gray-50" data-implementation="Implement rich text editor here">
+                        <div class="editor-toolbar border-b border-gray-300 pb-2 mb-4 flex items-center space-x-2 space-x-reverse">
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-list-ol"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <button type="button" class="p-2 hover:bg-gray-200 rounded text-sm">
+                                <i class="fas fa-image"></i>
+                            </button>
+                        </div>
+                        <div class="min-h-[200px] focus:outline-none" contenteditable="true" data-placeholder="اكتب محتوى الخبر هنا...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">عنوان SEO</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="عنوان لمحركات البحث" data-bind="newsForm.seoTitle">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">الكلمات المفتاحية</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="كلمات مفتاحية مفصولة بفواصل" data-bind="newsForm.keywords">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">وصف مختصر للمشاركة</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" rows="3" placeholder="وصف قصير يظهر عند المشاركة على وسائل التواصل" data-bind="newsForm.description"></textarea>
+                </div>
+                
+                <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:saveDraft">
+                            حفظ كمسودة
+                        </button>
+                        <button type="button" class="px-6 py-2 bg-warning text-white rounded-lg hover:bg-warning/90 transition-colors" data-event="click:schedulePublish">
+                            جدولة النشر
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" data-event="click:preview">
+                            معاينة
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors" data-event="click:publishNews">
+                            نشر الخبر
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: NewsModal -->
+
+    <!-- @STATE: modalOpen:boolean = false -->
+    <!-- @STATE: selectedNews:object = null -->
+    <!-- @STATE: newsFilters:object = {category: 'all', status: 'all', date: null} -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Modal functionality
+            const modal = document.getElementById('newsModal');
+            const showModalBtns = document.querySelectorAll('[data-event*="showNewsModal"]');
+            const closeModalBtns = document.querySelectorAll('[data-event*="closeModal"]');
+            
+            showModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                });
+            });
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                });
+            });
+            
+            // Close modal on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+            
+            // Rich text editor placeholder
+            const editor = document.querySelector('[contenteditable="true"]');
+            if (editor) {
+                editor.addEventListener('focus', function() {
+                    if (this.textContent.trim() === '') {
+                        this.classList.add('focused');
+                    }
+                });
+                
+                editor.addEventListener('blur', function() {
+                    if (this.textContent.trim() === '') {
+                        this.classList.remove('focused');
+                    }
+                });
+            }
+            
+            // File upload simulation
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                const dropZone = input.closest('.border-dashed');
+                if (dropZone) {
+                    dropZone.addEventListener('click', () => input.click());
+                    
+                    dropZone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.add('border-primary', 'bg-primary/5');
+                    });
+                    
+                    dropZone.addEventListener('dragleave', () => {
+                        dropZone.classList.remove('border-primary', 'bg-primary/5');
+                    });
+                    
+                    dropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.remove('border-primary', 'bg-primary/5');
+                        // TODO: Handle file upload
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

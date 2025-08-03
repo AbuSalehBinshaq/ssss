@@ -1,7 +1,8 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Bell, Search, Menu } from "lucide-react";
+import { Bell, Search, Menu, LogOut } from "lucide-react";
+import { useNavigate } from "wouter";
 
 interface TopNavigationProps {
   title: string;
@@ -10,6 +11,13 @@ interface TopNavigationProps {
 
 export default function TopNavigation({ title, onMenuClick }: TopNavigationProps) {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('/');
+  };
 
   return (
     <header className="bg-white shadow-sm border-b border-border h-16" dir="rtl">
@@ -59,6 +67,14 @@ export default function TopNavigation({ title, onMenuClick }: TopNavigationProps
                 className="w-10 h-10 rounded-full object-cover"
               />
             )}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleLogout}
+              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+            >
+              <LogOut className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       </div>

@@ -1,7 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { 
+  isAuthenticated, 
+  isAdmin, 
+  login, 
+  register, 
+  getCurrentUser, 
+  changePassword 
+} from "./auth";
 import { 
   insertTeamSchema,
   insertPlayerSchema,
@@ -16,20 +23,11 @@ import {
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
-
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  app.post('/api/auth/login', login);
+  app.post('/api/auth/register', isAuthenticated, isAdmin, register);
+  app.get('/api/auth/user', isAuthenticated, getCurrentUser);
+  app.post('/api/auth/change-password', isAuthenticated, changePassword);
 
   // Dashboard stats
   app.get('/api/dashboard/stats', isAuthenticated, async (req, res) => {

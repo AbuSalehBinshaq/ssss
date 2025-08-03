@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم إدارية - الدوري السعودي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        50: '#f0fdf4',
+                        500: '#059669',
+                        600: '#047857',
+                        700: '#065f46',
+                        900: '#14532d'
+                    },
+                    sidebar: {
+                        bg: '#1f2937',
+                        hover: '#374151'
+                    }
+                },
+                fontFamily: {
+                    'sans': ['Inter', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom RTL styles */
+        .rtl-flip {
+            transform: scaleX(-1);
+        }
+        
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+<!-- @COMPONENT: AdminLayout -->
+<div class="min-h-screen flex">
+    
+    <!-- @COMPONENT: Sidebar -->
+    <div class="w-64 bg-sidebar-bg text-white fixed h-full right-0 top-0 z-30 custom-scrollbar overflow-y-auto">
+        <!-- Logo Section -->
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <!-- Saudi League logo placeholder -->
+                <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-futbol text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">الدوري السعودي</h1>
+                    <p class="text-sm text-gray-400">لوحة التحكم</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-6">
+            <div class="px-4 space-y-2">
+                <!-- Dashboard -->
+                <a href="#" class="flex items-center px-4 py-3 text-white bg-primary-600 rounded-lg" data-page="dashboard">
+                    <i class="fas fa-chart-line w-5 h-5 ml-3"></i>
+                    <span>لوحة القيادة</span>
+                </a>
+
+                <!-- Users Management -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="users">
+                    <i class="fas fa-users w-5 h-5 ml-3"></i>
+                    <span>إدارة المستخدمين</span>
+                </a>
+
+                <!-- Teams Management -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="teams">
+                    <i class="fas fa-shield-alt w-5 h-5 ml-3"></i>
+                    <span>إدارة الفرق</span>
+                </a>
+
+                <!-- Players Management -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="players">
+                    <i class="fas fa-running w-5 h-5 ml-3"></i>
+                    <span>إدارة اللاعبين</span>
+                </a>
+
+                <!-- Matches Management -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="matches">
+                    <i class="fas fa-futbol w-5 h-5 ml-3"></i>
+                    <span>إدارة المباريات</span>
+                </a>
+
+                <!-- Transfers Management -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="transfers">
+                    <i class="fas fa-exchange-alt w-5 h-5 ml-3"></i>
+                    <span>إدارة الانتقالات</span>
+                </a>
+
+                <!-- News & Articles -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="news">
+                    <i class="fas fa-newspaper w-5 h-5 ml-3"></i>
+                    <span>الأخبار والمقالات</span>
+                </a>
+
+                <!-- Statistics -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="statistics">
+                    <i class="fas fa-chart-bar w-5 h-5 ml-3"></i>
+                    <span>الإحصائيات</span>
+                </a>
+
+                <!-- Settings -->
+                <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-sidebar-hover rounded-lg transition-colors" data-page="settings">
+                    <i class="fas fa-cog w-5 h-5 ml-3"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- User Profile Section -->
+        <div class="absolute bottom-0 w-full p-4 border-t border-gray-700">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <!-- Profile image with proper aspect ratio handling -->
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                     alt="صورة المستخدم" class="w-10 h-10 rounded-full object-cover">
+                <div class="flex-1">
+                    <p class="text-sm font-medium" data-bind="user.name">أحمد محمد</p>
+                    <p class="text-xs text-gray-400" data-bind="user.role">مدير النظام</p>
+                </div>
+                <button class="text-gray-400 hover:text-white" data-event="click:logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Sidebar -->
+
+    <!-- @COMPONENT: MainContent -->
+    <div class="flex-1 mr-64">
+        
+        <!-- @COMPONENT: TopBar -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-20">
+            <div class="px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-800" data-bind="page.title">لوحة القيادة</h2>
+                        <p class="text-sm text-gray-600" data-bind="page.description">نظرة عامة على إحصائيات النظام</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <!-- Search -->
+                        <div class="relative">
+                            <input type="text" placeholder="البحث..." 
+                                   class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
+                                   data-mock="true">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400 text-sm"></i>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-600 hover:text-primary-600 transition-colors">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center" data-bind="notifications.count">3</span>
+                        </button>
+                        
+                        <!-- Language Toggle -->
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500" data-implementation="Should switch interface language">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: TopBar -->
+
+        <!-- @COMPONENT: PageContent -->
+        <main class="p-6">
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+                <!-- @COMPONENT: StatsCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Teams -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">إجمالي الفرق</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.totalTeams">18</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-green-600 font-medium">+2</span>
+                            <span class="text-gray-600 mr-1">منذ الموسم الماضي</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Players -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">إجمالي اللاعبين</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.totalPlayers">452</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-running text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-green-600 font-medium">+15</span>
+                            <span class="text-gray-600 mr-1">لاعب جديد هذا الشهر</span>
+                        </div>
+                    </div>
+
+                    <!-- This Week Matches -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">مباريات هذا الأسبوع</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.weeklyMatches">9</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-futbol text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-orange-600 font-medium">5</span>
+                            <span class="text-gray-600 mr-1">مباريات تم لعبها</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Transfers -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">الانتقالات هذا الموسم</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.totalTransfers">73</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exchange-alt text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-purple-600 font-medium">342M</span>
+                            <span class="text-gray-600 mr-1">ريال إجمالي القيم</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatsCards -->
+
+                <!-- @COMPONENT: RecentActivity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Matches -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">المباريات الأخيرة</h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- @MAP: recentMatches.map(match => ( -->
+                            <div class="space-y-4" data-mock="true">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-4 space-x-reverse">
+                                        <div class="text-center">
+                                            <div class="text-sm font-medium">النصر</div>
+                                            <div class="text-xs text-gray-500">الرياض</div>
+                                        </div>
+                                        <div class="text-lg font-bold text-primary-600">2 - 1</div>
+                                        <div class="text-center">
+                                            <div class="text-sm font-medium">الهلال</div>
+                                            <div class="text-xs text-gray-500">الرياض</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500">أمس</div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-4 space-x-reverse">
+                                        <div class="text-center">
+                                            <div class="text-sm font-medium">الاتحاد</div>
+                                            <div class="text-xs text-gray-500">جدة</div>
+                                        </div>
+                                        <div class="text-lg font-bold text-primary-600">0 - 3</div>
+                                        <div class="text-center">
+                                            <div class="text-sm font-medium">الأهلي</div>
+                                            <div class="text-xs text-gray-500">جدة</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500">منذ يومين</div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                            
+                            <div class="mt-4 text-center">
+                                <a href="#" class="text-primary-600 hover:text-primary-700 text-sm font-medium" data-page="matches">
+                                    عرض جميع المباريات
+                                    <i class="fas fa-arrow-left mr-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transfers -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">الانتقالات الأخيرة</h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- @MAP: recentTransfers.map(transfer => ( -->
+                            <div class="space-y-4" data-mock="true">
+                                <div class="flex items-center space-x-4 space-x-reverse p-4 bg-gray-50 rounded-lg">
+                                    <!-- Player photo placeholder -->
+                                    <img src="https://pixabay.com/get/g13af1ff32253e4b301bbef09e47f75641c1cbee4ccc8ee268182589b77bf9727f637fa993897a293b129e09390189ddd3ea16966416f6e86e2fa7cee57988333_1280.jpg" 
+                                         alt="صورة اللاعب" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="flex-1">
+                                        <div class="text-sm font-medium">كريستيانو رونالدو</div>
+                                        <div class="text-xs text-gray-500">النصر ← مانشستر يونايتد</div>
+                                    </div>
+                                    <div class="text-sm font-bold text-green-600">200M ريال</div>
+                                </div>
+
+                                <div class="flex items-center space-x-4 space-x-reverse p-4 bg-gray-50 rounded-lg">
+                                    <!-- Player photo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1527082395-e939b847da0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                                         alt="صورة اللاعب" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="flex-1">
+                                        <div class="text-sm font-medium">كريم بنزيما</div>
+                                        <div class="text-xs text-gray-500">الاتحاد ← ريال مدريد</div>
+                                    </div>
+                                    <div class="text-sm font-bold text-green-600">100M ريال</div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                            
+                            <div class="mt-4 text-center">
+                                <a href="#" class="text-primary-600 hover:text-primary-700 text-sm font-medium" data-page="transfers">
+                                    عرض جميع الانتقالات
+                                    <i class="fas fa-arrow-left mr-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: RecentActivity -->
+            </div>
+
+            <!-- Teams Management Page -->
+            <div id="teams-page" class="page-content hidden">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-900">إدارة الفرق</h2>
+                    <button class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors" 
+                            data-event="click:addTeam">
+                        <i class="fas fa-plus ml-2"></i>
+                        إضافة فريق جديد
+                    </button>
+                </div>
+
+                <!-- Teams Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- @MAP: teams.map(team => ( -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-mock="true">
+                        <!-- Team card with actual Saudi league imagery -->
+                        <div class="h-32 bg-gradient-to-r from-primary-500 to-primary-600 relative">
+                            <!-- Stadium background image placeholder -->
+                            <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" 
+                                 alt="ملعب الفريق" class="w-full h-full object-cover opacity-30">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <!-- Team logo placeholder -->
+                                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2" data-bind="team.name">نادي النصر</h3>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <div class="flex justify-between">
+                                    <span>المدينة:</span>
+                                    <span data-bind="team.city">الرياض</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>الملعب:</span>
+                                    <span data-bind="team.stadium">مرسول بارك</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>المدرب:</span>
+                                    <span data-bind="team.coach">لويس كاسترو</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>تأسس:</span>
+                                    <span data-bind="team.foundedYear">1955</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex space-x-2 space-x-reverse">
+                                <button class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm" 
+                                        data-event="click:editTeam">
+                                    <i class="fas fa-edit ml-1"></i>
+                                    تعديل
+                                </button>
+                                <button class="flex-1 bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm" 
+                                        data-event="click:deleteTeam">
+                                    <i class="fas fa-trash ml-1"></i>
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+
+                    <!-- Duplicate team cards for demo -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-mock="true">
+                        <div class="h-32 bg-gradient-to-r from-blue-500 to-blue-600 relative">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" 
+                                 alt="ملعب الفريق" class="w-full h-full object-cover opacity-30">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">نادي الهلال</h3>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <div class="flex justify-between">
+                                    <span>المدينة:</span>
+                                    <span>الرياض</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>الملعب:</span>
+                                    <span>الملك فهد الدولي</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>المدرب:</span>
+                                    <span>جورجي جيسوس</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>تأسس:</span>
+                                    <span>1957</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex space-x-2 space-x-reverse">
+                                <button class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                    <i class="fas fa-edit ml-1"></i>
+                                    تعديل
+                                </button>
+                                <button class="flex-1 bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                                    <i class="fas fa-trash ml-1"></i>
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">إعدادات النظام</h2>
+                    <p class="text-gray-600 mt-1">تحكم في الإعدادات العامة للموقع</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- General Settings -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">الإعدادات العامة</h3>
+                        <form class="space-y-4" data-implementation="Should handle form submission with validation">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">اسم الموقع</label>
+                                <input type="text" value="الدوري السعودي" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.siteName" data-mock="true">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">شعار الموقع</label>
+                                <div class="flex items-center space-x-4 space-x-reverse">
+                                    <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-image text-gray-400 text-xl"></i>
+                                    </div>
+                                    <button type="button" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 text-sm"
+                                            data-event="click:uploadLogo">
+                                        <i class="fas fa-upload ml-1"></i>
+                                        رفع شعار جديد
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني الرسمي</label>
+                                <input type="email" value="admin@saudileague.com" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.email" data-mock="true">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">اللون الأساسي</label>
+                                    <input type="color" value="#059669" 
+                                           class="w-full h-10 border border-gray-300 rounded-lg"
+                                           data-bind="settings.primaryColor" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">اللون الثانوي</label>
+                                    <input type="color" value="#10B981" 
+                                           class="w-full h-10 border border-gray-300 rounded-lg"
+                                           data-bind="settings.secondaryColor" data-mock="true">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary-600 text-white py-2 rounded-lg hover:bg-primary-700 transition-colors"
+                                    data-event="click:saveSettings">
+                                <i class="fas fa-save ml-2"></i>
+                                حفظ الإعدادات
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Social Media Settings -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">حسابات التواصل الاجتماعي</h3>
+                        <form class="space-y-4" data-implementation="Should handle social media links updates">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fab fa-twitter text-blue-400 ml-2"></i>
+                                    تويتر
+                                </label>
+                                <input type="url" placeholder="https://twitter.com/saudileague" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.social.twitter" data-mock="true">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fab fa-instagram text-pink-400 ml-2"></i>
+                                    إنستغرام
+                                </label>
+                                <input type="url" placeholder="https://instagram.com/saudileague" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.social.instagram" data-mock="true">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fab fa-whatsapp text-green-500 ml-2"></i>
+                                    واتساب
+                                </label>
+                                <input type="tel" placeholder="+966501234567" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.social.whatsapp" data-mock="true">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fab fa-youtube text-red-500 ml-2"></i>
+                                    يوتيوب
+                                </label>
+                                <input type="url" placeholder="https://youtube.com/saudileague" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                       data-bind="settings.social.youtube" data-mock="true">
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary-600 text-white py-2 rounded-lg hover:bg-primary-700 transition-colors"
+                                    data-event="click:saveSocialSettings">
+                                <i class="fas fa-save ml-2"></i>
+                                حفظ روابط التواصل
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <!-- @END_COMPONENT: PageContent -->
+
+    </div>
+    <!-- @END_COMPONENT: MainContent -->
+
+</div>
+<!-- @END_COMPONENT: AdminLayout -->
+
+<!-- @COMPONENT: JavaScript -->
+<script>
+(() => {
+    // TODO: Implement business logic, API calls, and state management
+    
+    // Navigation handling
+    const navLinks = document.querySelectorAll('[data-page]');
+    const pages = document.querySelectorAll('.page-content');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetPage = e.target.closest('[data-page]').dataset.page;
+            
+            // Update active navigation
+            navLinks.forEach(l => l.classList.remove('bg-primary-600', 'text-white'));
+            navLinks.forEach(l => l.classList.add('text-gray-300', 'hover:text-white', 'hover:bg-sidebar-hover'));
+            
+            e.target.closest('[data-page]').classList.remove('text-gray-300', 'hover:text-white', 'hover:bg-sidebar-hover');
+            e.target.closest('[data-page]').classList.add('bg-primary-600', 'text-white');
+            
+            // Show target page
+            pages.forEach(page => page.classList.add('hidden'));
+            const targetPageElement = document.getElementById(`${targetPage}-page`);
+            if (targetPageElement) {
+                targetPageElement.classList.remove('hidden');
+            }
+            
+            // Update page title
+            const titles = {
+                dashboard: 'لوحة القيادة',
+                users: 'إدارة المستخدمين',
+                teams: 'إدارة الفرق',
+                players: 'إدارة اللاعبين',
+                matches: 'إدارة المباريات',
+                transfers: 'إدارة الانتقالات',
+                news: 'الأخبار والمقالات',
+                statistics: 'الإحصائيات',
+                settings: 'الإعدادات'
+            };
+            
+            const titleElement = document.querySelector('[data-bind="page.title"]');
+            if (titleElement && titles[targetPage]) {
+                titleElement.textContent = titles[targetPage];
+            }
+        });
+    });
+    
+    // Form handling placeholders
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // TODO: Implement form validation and API submission
+            console.log('Form submission prevented - implement API call');
+        });
+    });
+    
+    // Button click handlers
+    document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-event]');
+        if (target) {
+            e.preventDefault();
+            const eventData = target.dataset.event;
+            console.log(`Event triggered: ${eventData}`);
+            // TODO: Implement specific event handlers
+        }
+    });
+})();
+</script>
+<!-- @END_COMPONENT: JavaScript -->
+
+</body>
+</html>

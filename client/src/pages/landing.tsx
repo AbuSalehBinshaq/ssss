@@ -31,7 +31,7 @@ export default function Landing() {
               </div>
             </div>
             <Button 
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/login'}
               className="bg-green-600 hover:bg-green-700 text-white"
             >
               تسجيل الدخول
@@ -62,7 +62,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/login'}
               className="bg-green-600 hover:bg-green-700 text-white px-8 py-3"
             >
               <Shield className="mr-2 h-5 w-5" />
@@ -197,7 +197,7 @@ export default function Landing() {
           </p>
           <Button 
             size="lg" 
-            onClick={() => window.location.href = '/api/login'}
+            onClick={() => window.location.href = '/login'}
             className="bg-white text-green-600 hover:bg-gray-100 px-8 py-3"
           >
             <Trophy className="mr-2 h-5 w-5" />
